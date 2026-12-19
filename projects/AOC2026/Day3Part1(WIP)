@@ -1,0 +1,23 @@
+file = open("input.txt")
+input = file.read()
+file.close()
+# "too low", check nex time
+total = 0
+
+# look for squares by checking diagonal location such that it could be square with ours
+# only look downwards to never double-count
+lines = input.split('\n')
+height = 0
+size = len(lines[0])
+while height < len(lines):
+    line = lines[height]
+    for i in range(size):
+        if line[i] == '#':
+            maxsize = min((size - i), (len(lines) - height))
+            for j in range(1, maxsize):
+                if lines[height + j][i + j] == '#':
+                    if lines[height][i + j] == '#' and lines[height + j][i] == '#':
+                        total += 1
+                        print(f"i: {i}, j: {j}, line: {height}")
+    height += 1 
+print(total)
